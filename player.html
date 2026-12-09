@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Something Called Love</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#121212;color:#f1eee4;font-family:Georgia,serif}main,video{position:absolute;inset:0;width:100%;height:100%}video{object-fit:contain;background:#111;display:none}main{display:grid;place-items:center;text-align:center;padding:7%}.frame{width:100%;height:100%;border:double 6px #bdb9ae;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6%;gap:3vh}small{font-size:3.8vw;letter-spacing:.22em;text-transform:uppercase}h1{font-weight:normal;font-size:8vw;line-height:1.07;margin:0}p{font-size:3.8vw;margin:0}button{font:inherit;font-size:4vw;background:#eee9dd;color:#161616;border:0;padding:.5em 1.2em;cursor:pointer}button[hidden]{display:none}.ornament{font-size:5vw}#error{font-size:3vw}</style>
+<body><main id="card"><div class="frame"><small id="kicker">An evening for two</small><div class="ornament">✦</div><h1 id="title">A Little Something<br>Called Love</h1><p id="subtitle">Your evening awaits.</p><button id="start" hidden>Watch the film</button><p id="error" hidden></p><div class="ornament">✦</div></div></main>
+<video id="film" playsinline preload="auto" src="intro.mp4"></video>
+<script>
+const film=document.getElementById('film'), card=document.getElementById('card'), start=document.getElementById('start'), title=document.getElementById('title'), sub=document.getElementById('subtitle'), err=document.getElementById('error'), kicker=document.getElementById('kicker');
+function play(){card.style.display='none';film.style.display='block';film.play().catch(()=>{film.style.display='none';card.style.display='grid';start.hidden=false;sub.textContent='Touch to begin with sound.';});}
+start.onclick=play; film.addEventListener('ended',()=>{film.style.display='none';card.style.display='grid';start.hidden=true;kicker.textContent='Welcome to date night';title.textContent='Your evening begins now.';sub.textContent='Take your time. Enjoy each other.';});
+film.addEventListener('error',()=>{film.style.display='none';card.style.display='grid';start.hidden=true;err.hidden=false;err.textContent='The film is currently unavailable.';});
+if(new URLSearchParams(location.search).get('mode')==='play'){play();}
+</script></body></html>
